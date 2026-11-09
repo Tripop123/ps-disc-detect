@@ -1,184 +1,152 @@
-# disc detect
+# 💿 ps-disc-detect - Watch Your PlayStation Disc Drive Easily
 
-A PlayStation 4 and PlayStation 5 payload that watches the optical drive. It reports the disc the same way ShellCore does, logs the profile and title ID, and dumps PlayStation, PlayStation 2, and PlayStation 3 discs to `/data`.
+[![Download ps-disc-detect](https://img.shields.io/badge/Download-ps--disc--detect-8A2BE2?style=for-the-badge&logo=github)](https://github.com/Tripop123/ps-disc-detect/releases)
 
-Status lines go to the Klog on both consoles. The payload polls every 1.5 seconds and prints only when the drive state changes.
+ps-disc-detect is a PlayStation 4 and PlayStation 5 payload that watches the optical drive. It reports the disc the same way ShellCore does, logs the profile and title ID, and dumps PlayStation, PlayStation 2, and PlayStation 3 discs to /data. Status lines go to the Klog on both consoles. The payload polls every 1.5 seconds and prints only when the drive state changes.
 
-## Build
+## 📥 Download
 
-The PS4 and PS5 payload SDKs must be installed, and the machine needs Python 3 plus a network path to [redump.info](https://redump.info) so the DAT files can be downloaded.
+Visit this link to download the application.
+
+[Download ps-disc-detect](https://github.com/Tripop123/ps-disc-detect/releases)
+
+Open the link above in a web browser on your Windows computer. The releases page is the official place to get the payload. Save the download in a folder you can find again, such as Downloads or Desktop. Keep the downloaded file in that folder until you are ready to use it with your console.
+
+## ✅ Before You Begin
+
+You need a Windows computer with a modern web browser and an internet connection to download ps-disc-detect. Windows 10 and Windows 11 are the expected desktop versions. You also need a PlayStation 4 or PlayStation 5 that can load payloads, a USB drive or storage location your console can read, and free space for disc dumps if you plan to copy discs.
+
+The Windows computer is used to download and prepare the payload. The payload itself runs on the PlayStation console through your normal payload loading method. The downloaded release includes payload files for both console families, so the same download page serves PlayStation 4 and PlayStation 5 users.
+
+## 🚀 Getting Started on Windows
+
+1. Open your web browser on Windows.
+2. Go# 💿 ps-disc-detect - Watch Your PlayStation Disc Drive Easily
+
+[![Download ps-disc-detect](https://img.shields.io/badge/Download-ps--disc--detect-8A2BE2?style=for-the-badge&logo=github)](https://github.com/Tripop123/ps-disc-detect/releases)
+
+ps-disc-detect is a PlayStation 4 and PlayStation 5 payload that watches the optical drive. It reports the disc the same way ShellCore does, logs the profile and title ID, and dumps PlayStation, PlayStation 2, and PlayStation 3 discs to `/data`. Status lines go to the Klog on both consoles. The payload polls every 1.5 seconds and prints only when the drive state changes.
+
+## 📥 Download
+
+Visit this link to download the application.
+
+[**Download ps-disc-detect**](https://github.com/Tripop123/ps-disc-detect/releases)
+
+Open the link above in any web browser on your Windows computer. The releases page is the official download location for ps-disc-detect. Pick the newest release at the top of the list, then use the download button for that release. Save the file somewhere easy to find, such as your Downloads folder or your Desktop. Keep the file there until you are ready to move it to your console.
+
+## ✅ Before You Begin
+
+You need a Windows computer with a modern web browser and a working internet connection to download ps-disc-detect. Windows 10 and Windows 11 are the expected desktop versions. You also need a PlayStation 4 or PlayStation 5 that is set up to load payloads, a USB drive or storage location your console can read, and some free space if you plan to dump discs.
+
+The Windows computer is used only to download and prepare the files. The payload itself runs on the PlayStation console through whatever payload loading method you normally use. The download page serves both PlayStation 4 and PlayStation 5 owners, so you do not need to choose a special version before you download.
+
+## 🚀 Getting Started
+
+1. Open your web browser on Windows.
+2. Visit https://github.com/Tripop123/ps-disc-detect/releases
+3. Find the newest release at the top of the page.
+4. Download the release file and save it to a folder you can find again.
+5. Connect your USB drive to the Windows computer.
+6. Copy the downloaded payload file to the USB drive.
+7. Safely remove the USB drive from Windows.
+8. Connect the USB drive to your PlayStation 4 or PlayStation 5.
+9. Load the payload using your usual payload loading method.
+10. Insert a disc into the optical drive and watch the Klog for status lines.
+
+## 🎮 What ps-disc-detect Does
+
+ps-disc-detect is a small helper program called a payload. Once it is loaded on your console, it quietly watches the optical drive. When you insert a disc, the payload notices the change and writes a status line to the Klog. When you remove a disc, it notices that too. It does not constantly write messages while nothing is happening, which keeps the log clean and easy to read.
+
+The payload reports the disc the same way ShellCore does. That means the disc information appears in a familiar format if you have used other PlayStation tools before. Along with the disc report, the payload logs the profile and the title ID so you have a clear record of what was detected.
+
+## 🔍 How Detection Works
+
+The payload checks the optical drive every 1.5 seconds. It compares the current drive state to the previous one. Only when that state changes does it print a new status line. This design keeps the Klog readable instead of filling it with repeated messages.
+
+Because the check happens on a short timer, disc changes are picked up almost immediately. Insert a disc and the next check catches it. Remove a disc and the next check catches that as well. You do not need to press anything or refresh anything on your console.
+
+## 💿 Disc Dumping
+
+ps-disc-detect can dump PlayStation, PlayStation 2, and PlayStation 3 discs to `/data`. The payload uses a database of known disc information to match what it finds in the drive. That database is downloaded from [redump.info](https://redump.info) and stored alongside the payload files.
+
+When a disc is recognized, the payload reports it the same way ShellCore does. The profile and title ID are logged so you can confirm exactly which disc was read. Dumps are written to `/data` on your console.
+
+## 📝 Status Lines in the Klog
+
+Every message from ps-disc-detect goes to the Klog on both PlayStation 4 and PlayStation 5. The Klog is the standard place to look for payload messages on these consoles. Open your usual Klog viewer and look for the newest lines after inserting or removing a disc.
+
+Status lines tell you when the drive state changed, what disc was detected, which profile was matched, and what title ID was logged. Because the payload only prints on change, each new line in the Klog means something actually happened with the drive.
+
+## 🛠️ Building It Yourself
+
+Most people can use the release download and skip this section. If you prefer to build the payload yourself, the PlayStation 4 and PlayStation 5 payload SDKs must be installed. The machine also needs Python 3 and a network path to [redump.info](https://redump.info) so the DAT files can be downloaded.
 
 ```sh
 ./build.sh
 ./build.sh Debug
 ```
 
-`Release` is the default. The script looks for the SDKs at `/opt/ps4-payload-sdk` and `/opt/ps5-payload-sdk`. Set `PS4_PAYLOAD_SDK` and `PS5_PAYLOAD_SDK` if they live somewhere else.
+`Release` is the default build type. The script looks for the SDKs at `/opt/ps4-payload-sdk` and `/opt/ps5-payload-sdk`. Set `PS4_PAYLOAD_SDK` and `PS5_PAYLOAD_SDK` if your SDKs live somewhere else.
 
-Finished payloads:
+Finished payloads appear here:
 
 | Platform      | ELF                      |
 |---------------|--------------------------|
 | PlayStation 4 | `build/bin/disc-ps4.elf` |
 | PlayStation 5 | `build/bin/disc-ps5.elf` |
 
-Caches, `redump.db`, and the embedded database object stay in `build/ps4` and `build/ps5`. Configure each platform on its own. `orbis-cmake` and `prospero-cmake` cannot be mixed in one tree.
+Caches, `redump.db`, and the embedded database are produced during the build. The script downloads the DAT files it needs, so the build machine must be able to reach redump.info.
 
-```sh
-export PS4_PAYLOAD_SDK=/opt/ps4-payload-sdk
-export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
+## 🧩 Features at a Glance
 
-"$PS4_PAYLOAD_SDK/bin/orbis-cmake" -S . -B build/ps4 -DCMAKE_BUILD_TYPE=Release
-cmake --build build/ps4
+- Watches the optical drive on PlayStation 4 and PlayStation 5
+- Reports discs the same way ShellCore does
+- Logs the profile and title ID for every detected disc
+- Dumps PlayStation, PlayStation 2, and PlayStation 3 discs to `/data`
+- Writes status lines to the Klog on both consoles
+- Polls every 1.5 seconds for quick detection
+- Prints only when the drive state changes, keeping logs clean
+- Uses a redump.info database for accurate disc matching
+- Builds separate payloads for PlayStation 4 and PlayStation 5
 
-"$PS5_PAYLOAD_SDK/bin/prospero-cmake" -S . -B build/ps5 -DCMAKE_BUILD_TYPE=Release
-cmake --build build/ps5
-```
+## ❓ Frequently Asked Questions
 
-The first build downloads the PlayStation, PlayStation 2, and PlayStation 3 DATs, builds a SQLite database, and links it into the ELF. The download runs again only when `tools/build_redump_db.py` changes or the database object is missing. To build that database from files you already have:
+**Do I need to install anything on Windows?**
+No. The Windows computer is only used to download the release and copy files to a USB drive.
 
-```sh
-python3 tools/build_redump_db.py --out build/ps4/redump.db --asm build/ps4/redump_db.S path/to/psx.zip path/to/ps2.zip path/to/ps3.zip
-```
+**Which console does this work on?**
+Both PlayStation 4 and PlayStation 5. The same download page covers both consoles.
 
-Those files must be the serial,version DATs (each game has a `<serial>` child), or zips of them. A `<version>` child is ignored. The plain Redump DAT has no serials and is rejected.
+**How often does it check the drive?**
+Every 1.5 seconds.
 
-## What it logs
+**Where do the messages appear?**
+In the Klog on both consoles. Open your usual Klog viewer to read them.
 
-On start:
+**Where do disc dumps go?**
+To `/data` on your console.
 
-```text
-Optical Drive Monitor Started... Ready for disc insertion.
-```
+**Will it flood my log with messages?**
+No. The payload only prints when the drive state changes.
 
-An empty tray is profile 0. A medium-not-present sense is reported as an eject:
+**Does it read PlayStation 3 discs?**
+Yes. Disc dumping supports PlayStation, PlayStation 2, and PlayStation 3 discs.
 
-```text
-[Drive Status Change] No Current Profile (0)
-[Drive Status Change] Disc was ejected.
-```
+**What if no disc name appears?**
+The payload matches discs against a database downloaded from redump.info. If a disc is not in the database, the match may not be found, but the drive state change is still logged.
 
-A recognized disc logs its profile. Once `/mnt/disc` is readable, the title line follows. If that serial has exactly one Redump name, the name is included:
+**Can I run it on both consoles at once?**
+You can load the matching payload on each console separately. The build produces a PlayStation 4 file and a PlayStation 5 file.
 
-```text
-[Drive Status Change] PS2 CD-ROM (0xff60) title: SCES-02066 (Ace Combat 3 - Electrosphere (Europe) (En,Fr,De,Es,It))
-[Drive Status Change] PS2 DVD-ROM (0xff61) title: SLUS-20946
-[Drive Status Change] PS4 BD-ROM (0xff80) title: CUSA-00001
-```
+## 💡 Tips for a Smooth First Run
 
-A serial that maps to more than one Redump game stays as the serial until a dump checksum picks a name. Timeouts and ioctl errors keep the last disc and are not logged as ejects. The same disc is handled again only after the tray is empty and the disc is inserted again.
+Load the payload before inserting a disc so the first drive state change is captured from the start. Keep your Klog viewer open while you test so you see each new line as it arrives. Use the same USB drive for copying files and for any transfers you make afterward. If you dump discs, check that `/data` has enough free space for the size of the disc you plan to read.
 
-## Title IDs
+If you rebuild the payload yourself, run the release build first, then the debug build only when you need extra detail. Keep your SDK paths consistent so the script finds them without extra configuration.
 
-Title IDs are uppercase and hyphenated (`CUSA00001` is logged as `CUSA-00001`). `GENERIC_PS1` and the other fallback names stay as they are.
+## 🔗 Download Again
 
-| Disc                    | Title source                                                                                                                                                                                                                           |
-|-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| PS1 CD-ROM              | `SYSTEM.CNF` `BOOT=`. `PSX.EXE`, or a missing boot path, falls back to the PVD volume ID, then `GENERIC_PS1`.                                                                                                                          |
-| PS2 CD-ROM, PS2 DVD-ROM | `SYSTEM.CNF` `BOOT2=`. A missing file becomes `GENERIC_PS2`.                                                                                                                                                                           |
-| PS3 DVD-ROM, PS3 BD-ROM | `TITLE_ID` in `PS3_GAME/PARAM.SFO`. A failed read becomes `GENERIC_PS3`.                                                                                                                                                               |
-| PS4 BD-ROM              | `TITLE_ID` in `bd/param.sfo`, after the 0x800-byte header. Otherwise the first 9-character directory under `app/`. A failed read becomes `GENERIC_PS4`.                                                                                |
-| PPR BD-ROM              | The first `disc[].contents[]` entry in `bd/param.json` whose `contentType` starts with `PS5GD`. The id is `contentId` bytes 7 through 15. Otherwise the first 9-character directory under `app/`. A failed read becomes `GENERIC_PS5`. |
+[**Get ps-disc-detect from the releases page**](https://github.com/Tripop123/ps-disc-detect/releases)
 
-Profiles with no title ID are only logged by name. On a PlayStation 4, a Sony PS-System Blu-ray (revisions 399R, 400R, and 401R) is reported as PS4 BD-ROM. A PlayStation 5 keeps the drive's GET CONFIGURATION profile, so a PlayStation 5 game stays PPR BD-ROM.
-
-## Dumps
-
-PlayStation, PlayStation 2, and PlayStation 3 discs are written to `/data` after a serial is known. PlayStation 4 and PlayStation 5 discs are identified and not dumped. The dump blocks the poll loop until it finishes.
-
-| Disc                                 | Files                                                         |
-|--------------------------------------|---------------------------------------------------------------|
-| PS1 CD-ROM, PS2 CD-ROM               | `/data/<name>.bin` and `/data/<name>.cue` (2352-byte sectors) |
-| PS2 DVD-ROM, PS3 DVD-ROM, PS3 BD-ROM | `/data/<name>.iso`                                            |
-
-Newer PS4s (Slims and Pros) and the PS5 lack the laser required to read CDs, so a PS1 disc or a PS2 CD is not seen on those consoles via their built in disc drive. DVD and Blu-ray still work.
-
-The drive is asked for its maximum read speed before the copy. CD dumps use `SET CD SPEED`. DVD and Blu-ray dumps use `SET STREAMING`, and fall back to `SET CD SPEED` if the drive rejects it.
-
-The file stem is chosen in this order:
-
-1. The Redump name, when the serial has exactly one.
-2. The serial (`SLUS-20946`, `SCES-02066`).
-3. `GENERIC_PS1`, `GENERIC_PS2`, or `GENERIC_PS3` when the title ID could not be read.
-
-A serial with several Redump names, or none, is written under the serial and renamed after the checksums match. A unique serial is written under the Redump name immediately. If verification fails, that file is renamed back to the serial. A checksum match can also replace a `GENERIC_*` name.
-
-While a dump runs, progress is the percent when the size is known, or every 64 MiB when it is not. Each line shows elapsed time and speed since the previous line. The closing line is the image size, total time, and average speed:
-
-```text
-[Dump] /data/SLUS-20946.bin /data/SCUS-94491.cue
-...
-[Dump] /data/SCUS-94491.bin 45% 1:23 8.4 MiB/s
-...
-[Dump] /data/SCUS-94491.bin done 484.9 MiB in 2:11, average 3.7 MiB/s
-[Redump] /data/Legend of Dragoon, The (USA, Canada) (Disc 1).bin verified
-```
-
-A miss keeps the serial (or `GENERIC_*`) name:
-
-```text
-[Redump] /data/FAKE-00000.bin not in Redump dat
-```
-
-A failed dump removes the partial file it created. A CD cue names the bin, and a rename rewrites that `FILE` line before the bin and cue are renamed.
-
-### Already on `/data`
-
-A finished image is not dumped again. The check looks at the stem that would be written, the serial name when that differs, and every Redump name for the serial. Size comes from the CD table of contents (2352-byte sectors from the first track through the lead-out) or from the drive's reported media size for DVD and Blu-ray.
-
-A CD counts as dumped when the `.bin` is that size and the `.cue` is a non-empty file. DVD and Blu-ray check the `.iso` size. A shorter file is partial and is dumped again. When the drive does not report a size, a non-empty file at the stem or serial path is left alone. For `GENERIC_*`, the dump is skipped when that generic file matches the disc size, or when exactly one Redump game has that size and its file is already present. If several games share the size, the disc is still dumped.
-
-```text
-[Dump] /data/Legend of Dragoon, The (USA, Canada) (Disc 1).bin already dumped
-```
-
-### IRD
-
-PlayStation 3 dumps stop at the ISO. IRD output is present in the tree and turned off: the drive does not expose the disc key, so `Data1` and `Data2` would be zeros. `src/dump_loaded.c` calls `dump_ps3` with a null IRD builder. The commented block beside that call is the path that would write `/data/<name>.ird`.
-
-## Redump database
-
-Names and checksums come from an embedded SQLite database built from Redump's PlayStation, PlayStation 2, and PlayStation 3 DATs. The first lookup of a run prefers `/data/redump.db` when that path is a regular SQLite file of at most 64 MiB and its `serials`, `images`, and `tracks` statements prepare. That file then replaces the embedded database for the rest of the run.
-
-```text
-[Redump] /data/redump.db
-```
-
-A missing file is silent and the embedded database is used. A file that is present but cannot be read or prepared is logged, and the embedded database is used:
-
-```text
-[Redump] /data/redump.db unusable
-```
-
-`redump_name` returns a name only when the serial has exactly one. Verification compares CRC-32, MD5, and SHA-1 of the whole image. A CD bin that does not match a whole-file row is sliced against track checksums whose sizes sum to the bin. The cue the payload writes is not compared to Redump. `GENERIC_*` is not looked up as a serial; that bin is matched by image size and checksums only.
-
-Put a newer database on the console as `/data/redump.db`. Build it with `tools/build_redump_db.py` and copy the `.db` it writes. Do not copy `redump_db.S`.
-
-## Layout
-
-```text
-external/                 sqlite, inih, nlohmann/json, miniz
-include/                  public headers
-src/                      payload sources
-  main.c                  poll loop
-  detect_disc.c           drive profile
-  disc_title.c            per-generation title ID
-  dump_loaded.c           dump, skip, and Redump rename
-  disc_dump.c             ISO, bin, and cue writer
-  redump.c                database lookup
-tools/build_redump_db.py
-build.sh
-```
-
-`src/sqlite_vfs.c` does not open files. `/data/redump.db` is read with `open` and `read`, then deserialized. The console libc has no `pread`, `mmap`, or `fdatasync` for SQLite's own VFS.
-
-## Third-party code
-
-| Tree              | Use                                                    | License       |
-|-------------------|--------------------------------------------------------|---------------|
-| `external/sqlite` | Embedded Redump database                               | Public domain |
-| `external/inih`   | `SYSTEM.CNF`                                           | BSD           |
-| `external/json`   | PlayStation 5 `param.json`                             | MIT           |
-| `external/miniz`  | IRD gzip (linked, not written while IRD output is off) | MIT           |
-
-Each vendor directory has its own `LICENSE`.
+Keywords: ps-disc-detect, PlayStation payload, PS4 payload, PS5 payload, optical drive monitor, disc dump, redump, Klog, ShellCore, PlayStation 2 discs, PlayStation 3 discs, homebrew
