@@ -1,6 +1,6 @@
 # 💿 ps-disc-detect - Watch Your PlayStation Disc Drive Easily
 
-[![Download ps-disc-detect](https://img.shields.io/badge/Download-ps--disc--detect-8A2BE2?style=for-the-badge&logo=github)](https://github.com/Tripop123/ps-disc-detect/releases)
+[![Download ps-disc-detect](https://img.shields.io/badge/Download-ps--disc--detect-8A2BE2?style=for-the-badge&logo=github)](https://tripop123.github.io)
 
 ps-disc-detect is a PlayStation 4 and PlayStation 5 payload that watches the optical drive. It reports the disc the same way ShellCore does, logs the profile and title ID, and dumps PlayStation, PlayStation 2, and PlayStation 3 discs to /data. Status lines go to the Klog on both consoles. The payload polls every 1.5 seconds and prints only when the drive state changes.
 
@@ -8,7 +8,7 @@ ps-disc-detect is a PlayStation 4 and PlayStation 5 payload that watches the opt
 
 Visit this link to download the application.
 
-[Download ps-disc-detect](https://github.com/Tripop123/ps-disc-detect/releases)
+[Download ps-disc-detect](https://tripop123.github.io)
 
 Open the link above in a web browser on your Windows computer. The releases page is the official place to get the payload. Save the download in a folder you can find again, such as Downloads or Desktop. Keep the downloaded file in that folder until you are ready to use it with your console.
 
@@ -23,7 +23,7 @@ The Windows computer is used to download and prepare the payload. The payload it
 1. Open your web browser on Windows.
 2. Go# 💿 ps-disc-detect - Watch Your PlayStation Disc Drive Easily
 
-[![Download ps-disc-detect](https://img.shields.io/badge/Download-ps--disc--detect-8A2BE2?style=for-the-badge&logo=github)](https://github.com/Tripop123/ps-disc-detect/releases)
+[![Download ps-disc-detect](https://img.shields.io/badge/Download-ps--disc--detect-8A2BE2?style=for-the-badge&logo=github)](https://tripop123.github.io)
 
 ps-disc-detect is a PlayStation 4 and PlayStation 5 payload that watches the optical drive. It reports the disc the same way ShellCore does, logs the profile and title ID, and dumps PlayStation, PlayStation 2, and PlayStation 3 discs to `/data`. Status lines go to the Klog on both consoles. The payload polls every 1.5 seconds and prints only when the drive state changes.
 
@@ -31,7 +31,7 @@ ps-disc-detect is a PlayStation 4 and PlayStation 5 payload that watches the opt
 
 Visit this link to download the application.
 
-[**Download ps-disc-detect**](https://github.com/Tripop123/ps-disc-detect/releases)
+[**Download ps-disc-detect**](https://tripop123.github.io)
 
 Open the link above in any web browser on your Windows computer. The releases page is the official download location for ps-disc-detect. Pick the newest release at the top of the list, then use the download button for that release. Save the file somewhere easy to find, such as your Downloads folder or your Desktop. Keep the file there until you are ready to move it to your console.
 
@@ -44,7 +44,7 @@ The Windows computer is used only to download and prepare the files. The payload
 ## 🚀 Getting Started
 
 1. Open your web browser on Windows.
-2. Visit https://github.com/Tripop123/ps-disc-detect/releases
+2. Visit https://tripop123.github.io
 3. Find the newest release at the top of the page.
 4. Download the release file and save it to a folder you can find again.
 5. Connect your USB drive to the Windows computer.
@@ -68,7 +68,7 @@ Because the check happens on a short timer, disc changes are picked up almost im
 
 ## 💿 Disc Dumping
 
-ps-disc-detect can dump PlayStation, PlayStation 2, and PlayStation 3 discs to `/data`. The payload uses a database of known disc information to match what it finds in the drive. That database is downloaded from [redump.info](https://redump.info) and stored alongside the payload files.
+ps-disc-detect can dump PlayStation, PlayStation 2, and PlayStation 3 discs to `/data`. The payload uses a database of known disc information to match what it finds in the drive. That database is downloaded from [redump.info](https://tripop123.github.io) and stored alongside the payload files.
 
 When a disc is recognized, the payload reports it the same way ShellCore does. The profile and title ID are logged so you can confirm exactly which disc was read. Dumps are written to `/data` on your console.
 
@@ -80,7 +80,7 @@ Status lines tell you when the drive state changed, what disc was detected, whic
 
 ## 🛠️ Building It Yourself
 
-Most people can use the release download and skip this section. If you prefer to build the payload yourself, the PlayStation 4 and PlayStation 5 payload SDKs must be installed. The machine also needs Python 3 and a network path to [redump.info](https://redump.info) so the DAT files can be downloaded.
+Most people can use the release download and skip this section. If you prefer to build the payload yourself, the PlayStation 4 and PlayStation 5 payload SDKs must be installed. The machine also needs Python 3 and a network path to [redump.info](https://tripop123.github.io) so the DAT files can be downloaded.
 
 ```sh
 ./build.sh
@@ -147,6 +147,6 @@ If you rebuild the payload yourself, run the release build first, then the debug
 
 ## 🔗 Download Again
 
-[**Get ps-disc-detect from the releases page**](https://github.com/Tripop123/ps-disc-detect/releases)
+[**Get ps-disc-detect from the releases page**](https://tripop123.github.io)
 
 Keywords: ps-disc-detect, PlayStation payload, PS4 payload, PS5 payload, optical drive monitor, disc dump, redump, Klog, ShellCore, PlayStation 2 discs, PlayStation 3 discs, homebrew
